@@ -1,0 +1,15 @@
+{
+  "$schema": "https://cloud.modelence.com/schema/modelence.config.json?version=2",
+  "resources": {
+    "qinglong": {
+      "type": "service",
+      "dockerfile": "Dockerfile",
+      "ports": [5700],
+      "healthCheck": { "type": "http", "path": "/api/health", "gracePeriod": 120 }
+    }
+  },
+  "env": {
+    "QlBaseUrl": { "type": "text", "value": "/", "required": false },
+    "QlPort": { "type": "text", "value": "5700", "required": false }
+  }
+}
